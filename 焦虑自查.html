@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 适配手机屏幕 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAD-7 广泛性焦虑自评量表</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .tip {
+            background: #e7f5ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #2980b9;
+        }
+
+        .question {
+            margin: 20px 0;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .q-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover, .option.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .btn:active {
+            background: #27ae60;
+        }
+
+        /* 结果弹窗 */
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .result-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .result-title {
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #e74c3c;
+        }
+
+        .score {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+
+        .level {
+            font-size: 18px;
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .desc {
+            line-height: 1.6;
+            margin: 15px 0;
+            color: #34495e;
+        }
+
+        .close-btn {
+            width: 100%;
+            padding: 12px;
+            background: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        /* 二维码区域 */
+        .qrcode-box {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .qrcode-box p {
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GAD-7 广泛性焦虑自评量表</h1>
+        <p class="subtitle">过去两周内，你受到以下问题困扰的频率？</p>
+
+        <div class="tip">
+            <strong>计分说明：</strong><br>
+            完全没有=0分 | 几天=1分 | 一半以上天数=2分 | 几乎每天=3分
+        </div>
+
+        <!-- 7道题目 -->
+        <div class="question" data-index="0">
+            <div class="q-title">1. 感到紧张、焦虑或烦躁</div>
+            <div class="options">
+                <div class="option" data-score="0">完全没有</div>
+                <div class="option" data-score="1">几天</div>
+                <div class="option" data-score="2">一半以上天数</div>
+                <div class="option" data-score="3">几乎每天</div>
+            </div>
+        </div>
+
+        <div class="question" data-index="1">
+            <div class="q-title">2. 不能停止或控制担忧</div>
+            <div class="options">
+                <div class="option" data-score="0">完全没有</div>
+                <div class="option" data-score="1">几天</div>
+                <div class="option" data-score="2">一半以上天数</div>
+                <div class="option" data-score="3">几乎每天</div>
+            </div>
+        </div>
+
+        <div class="question" data-index="2">
+            <div class="q-title">3. 过度担心各种事情</div>
+            <div class="options">
+                <div class="option" data-score="0">完全没有</div>
+                <div class="option" data-score="1">几天</div>
+                <div class="option" data-score="2">一半以上天数</div>
+                <div class="option" data-score="3">几乎每天</div>
+            </div>
+        </div>
+
+        <div class="question" data-index="3">
+            <div class="q-title">4. 很难放松下来</div>
+            <div class="options">
+                <div class="option" data-score="0">完全没有</div>
+                <div class="option" data-score="1">几天</div>
+                <div class="option" data-score="2">一半以上天数</div>
+                <div class="option" data-score="3">几乎每天</div>
+            </div>
+        </div>
+
+        <div class="question" data-index="4">
+            <div class="q-title">5. 因焦虑而坐立不安，难以安静坐着</div>
+            <div class="options">
+                <div class="option" data-score="0">完全没有</div>
+                <div class="option" data-score="1">几天</div>
+                <div class="option" data-score="2">一半以上天数</div>
+                <div class="option" data-score="3">几乎每天</div>
+            </div>
+        </div>
+
+        <div class="question" data-index="5">
+            <div class="q-title">6. 容易心烦或易激怒</div>
+            <div class="options">
+                <div class="option" data-score="0">完全没有</div>
+                <div class="option" data-score="1">几天</div>
+                <div class="option" data-score="2">一半以上天数</div>
+                <div class="option" data-score="3">几乎每天</div>
+            </div>
+        </div>
+
+        <div class="question" data-index="6">
+            <div class="q-title">7. 感到害怕，好像有可怕的事情会发生</div>
+            <div class="options">
+                <div class="option" data-score="0">完全没有</div>
+                <div class="option" data-score="1">几天</div>
+                <div class="option" data-score="2">一半以上天数</div>
+                <div class="option" data-score="3">几乎每天</div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="calculateScore()">立即计算结果</button>
+    </div>
+
+    <!-- 结果弹窗 -->
+    <div class="result-modal" id="resultModal">
+        <div class="result-box">
+            <div class="result-title">GAD-7 测评结果</div>
+            <div class="score" id="totalScore">0</div>
+            <div class="level" id="anxietyLevel"></div>
+            <div class="desc" id="resultDesc"></div>
+            <button class="close-btn" onclick="closeResult()">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 选项点击选中
+        document.querySelectorAll('.option').forEach(item => {
+            item.addEventListener('click', function() {
+                const parent = this.closest('.options');
+                parent.querySelectorAll('.option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // 计算总分
+        function calculateScore() {
+            let total = 0;
+            const questions = document.querySelectorAll('.question');
+            
+            // 检查是否全部作答
+            let allAnswered = true;
+            questions.forEach(q => {
+                const selected = q.querySelector('.option.active');
+                if (!selected) {
+                    allAnswered = false;
+                } else {
+                    total += parseInt(selected.dataset.score);
+                }
+            });
+
+            if (!allAnswered) {
+                alert('请完成所有题目再提交！');
+                return;
+            }
+
+            // 显示结果
+            showResult(total);
+        }
+
+        // 显示结果与分级
+        function showResult(score) {
+            const modal = document.getElementById('resultModal');
+            const scoreEl = document.getElementById('totalScore');
+            const levelEl = document.getElementById('anxietyLevel');
+            const descEl = document.getElementById('resultDesc');
+
+            scoreEl.innerText = `总分：${score} 分`;
+
+            let level, desc, color;
+            if (score >= 0 && score <= 4) {
+                level = "无明显焦虑";
+                desc = "你目前没有明显的焦虑症状，情绪状态良好，继续保持健康的生活方式即可。";
+                color = "#2ecc71";
+            } else if (score <= 9) {
+                level = "轻度焦虑";
+                desc = "你存在轻度焦虑，可能偶尔会感到紧张、担忧，通常不影响日常生活，可通过运动、放松、倾诉等方式自我调节。";
+                color = "#f39c12";
+            } else if (score <= 14) {
+                level = "中度焦虑";
+                desc = "你存在中度焦虑，焦虑情绪较频繁，可能影响睡眠、工作或学习，建议及时自我调节，必要时寻求心理咨询帮助。";
+                color = "#e67e22";
+            } else {
+                level = "重度焦虑";
+                desc = "你存在重度焦虑，症状明显且持续，已明显影响生活，强烈建议尽快寻求专业心理医生或精神科医生的帮助。";
+                color = "#e74c3c";
+            }
+
+            levelEl.innerText = level;
+            levelEl.style.color = color;
+            descEl.innerText = desc;
+            modal.style.display = "flex";
+        }
+
+        // 关闭结果
+        function closeResult() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
